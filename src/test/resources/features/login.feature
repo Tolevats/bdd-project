@@ -10,8 +10,8 @@ Feature: Autenticación de usuario
   Scenario: Login exitoso con credenciales válidas
     Given que existe un usuario con email "usuario@test.com" y contraseña "123456"
     When ingreso email "usuario@test.com"
-    And And ingreso contraseña "123456"
-    And hago clic en el botón de "Iniciar sesión"
+    And ingreso contraseña "123456"
+    And hago clic en el botón "Iniciar sesión"
     Then debería ver el mensaje "Bienvenido al sistema"
     And debería ser redirigido al dashboard principal
     And debería ver mi nombre en la barra superior

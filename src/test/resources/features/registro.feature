@@ -9,32 +9,32 @@ Feature: Registro de nuevos usuarios
 
   Scenario: Registro exitoso con datos válidos
     When ingreso nombre "Juanita Quintana"
-    And ingreso email "juanita.quintana@email.com"
-    And ingreso contraseña "MiPassword123!"
+    And ingreso email de registro "juanita.quintana@email.com"
+    And ingreso contraseña de registro "MiPassword123!"
     And confirmo la contraseña "MiPassword123!"
     And acepto los términos y condiciones
-    And hago clic en el botón "Crear cuenta"
-    Then debería ver el mensaje "¡Cuenta creada exitosamente!"
+    And hago clic en el botón de registro "Crear cuenta"
+    Then debería ver el mensaje de registro "¡Cuenta creada exitosamente!"
     And debería recibir un email de confirmación
     But no debería estar logueado automáticamente
 
   Scenario: Error al registrarse con email duplicado
     Given que ya existe un usuario con email "existente@email.com"
     When ingreso nombre "Paz Manríquez"
-    And ingreso email "existente@email.com"
-    And ingreso contraseña "OtraPassword456!"
+    And ingreso email de registro "existente@email.com"
+    And ingreso contraseña de registro "OtraPassword456!"
     And confirmo la contraseña "OtraPassword456!"
     And acepto los términos y condiciones
-    And hago clic en el botón "Crear cuenta"
-    Then debería ver el mensaje de error "Este email ya está registrado"
+    And hago clic en el botón de registro "Crear cuenta"
+    Then debería ver el mensaje de error de registro "Este email ya está registrado"
     And debería permanecer en la página de registro
 
   Scenario: Error con contraseñas que no coinciden
     When ingreso nombre "Ximena Muro"
-    And ingreso email "ximena.muro@email.com"
-    And ingreso contraseña "Password789!"
+    And ingreso email de registro "ximena.muro@email.com"
+    And ingreso contraseña de registro "Password789!"
     And confirmo la contraseña "Password123!"
     And acepto los términos y condiciones
-    And hago clic en el botón "Crear cuenta"
-    Then debería ver el mensaje de error "Las contraseñas no coinciden"
+    And hago clic en el botón de registro "Crear cuenta"
+    Then debería ver el mensaje de error de registro "Las contraseñas no coinciden"
     And el campo de confirmación debería estar marcado en rojo
