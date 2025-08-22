@@ -1,4 +1,5 @@
 # Trazabilidad: HU-002 - Como visitante quiero registrarme en el sistema
+@Registro @Functional
 Feature: Registro de nuevos usuarios
   Como visitante del sitio web
   Quiero poder crear una cuenta nueva
@@ -7,6 +8,7 @@ Feature: Registro de nuevos usuarios
   Background:
     Given que estoy en la página de registro
 
+  @SmokeTest @Positive @Critical
   Scenario: Registro exitoso con datos válidos
     When ingreso nombre "Juanita Quintana"
     And ingreso email de registro "juanita.quintana@email.com"
@@ -18,6 +20,7 @@ Feature: Registro de nuevos usuarios
     And debería recibir un email de confirmación
     But no debería estar logueado automáticamente
 
+  @Negative @CRUD @Regression
   Scenario: Error al registrarse con email duplicado
     Given que ya existe un usuario con email "existente@email.com"
     When ingreso nombre "Paz Manríquez"
@@ -29,6 +32,7 @@ Feature: Registro de nuevos usuarios
     Then debería ver el mensaje de error de registro "Este email ya está registrado"
     And debería permanecer en la página de registro
 
+  @Negative @Validation @Regression
   Scenario: Error con contraseñas que no coinciden
     When ingreso nombre "Ximena Muro"
     And ingreso email de registro "ximena.muro@email.com"

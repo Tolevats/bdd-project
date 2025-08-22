@@ -4,9 +4,9 @@ import static io.cucumber.junit.platform.engine.Constants.*;
 import org.junit.platform.suite.api.*;
 
 /**
- * Clase principal para ejecutar todas las pruebas de Cucumber
+ * Runner principal para ejecutar TODAS las pruebas de Cucumber
  * @author Tolevats
- * @version 1.0
+ * @version 1.1
  */
 @Suite
 @IncludeEngines("cucumber")
@@ -21,8 +21,11 @@ import org.junit.platform.suite.api.*;
 )
 @ConfigurationParameter(
         key = FILTER_TAGS_PROPERTY_NAME,
-        value = "not @ignore"  // Excluir tests marcados como @ignore
+        value = "not @ignore and not @WIP"
+)
+@ConfigurationParameter(
+        key = EXECUTION_DRY_RUN_PROPERTY_NAME,
+        value = "false"
 )
 public class TestRunner {
-    // Cucumber se encarga de todo el resto automáticamente
 }
