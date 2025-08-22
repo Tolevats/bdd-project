@@ -305,7 +305,8 @@ public class DriverManager {
                         // Base de datos simulada de usuarios
                         const usuariosExistentes = [
                             { email: 'usuario@test.com', password: '123456', nombre: 'Usuario Test' },
-                            { email: 'existente@email.com', password: 'password456', nombre: 'Usuario Existente' }
+                            { email: 'existente@email.com', password: 'password456', nombre: 'Usuario Existente' },
+                            { email: 'admin@sistema.com', password: 'admin2024', nombre: 'Administrador Sistema' }
                         ];
 
                         function showLogin() {
